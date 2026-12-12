@@ -7,6 +7,9 @@ backend/bin/
 *.exe
 *.log
 
+# локальные файлы агента
+.opencode/
+
 # дубли картинок для Figma (регенерируются скриптом)
 assets/references/concept-desktop-1800.png
 assets/references/concept-mobile-900.png

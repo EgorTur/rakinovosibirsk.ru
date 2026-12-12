@@ -1,12 +1,12 @@
 # AGENTS.md
 
-Rules for agents working in the `raci-nsk` repository (website for a boiled-crayfish business). The orchestrator reads the whole file; subagents receive only the relevant section (see §5).
+Rules for agents working in the `rakinovosibirsk.ru` repository (website for a boiled-crayfish business). The orchestrator reads the whole file; subagents receive only the relevant section (see §5).
 
 ---
 
 ## 0. Scope and Purpose
 
-- Project: website for a small business selling boiled crayfish (`raci-nsk`). Business facts, stack and requirements are recorded in §12 once the customer interview is transcribed.
+- Project: website for a small business selling boiled crayfish (`rakinovosibirsk.ru`). Business facts, stack and requirements are recorded in §12 once the customer interview is transcribed.
 - The agent may **read and edit files** and **run development commands** in this repository (see §8.1).
 - Committing and any git write operations are forbidden (see §8.2).
 - Do not change behavior outside the agreed part of the task.
@@ -18,7 +18,8 @@ Rules for agents working in the `raci-nsk` repository (website for a boiled-cray
 
 - Orchestrator → user: **Russian**.
 - Subagents, plans, reports, reasoning: **English**.
-- Code, comments, commits, identifiers: **English**.
+- Code, comments, identifiers: **English**.
+- Commit messages: **Russian**, Conventional Commits (`тип(область): описание`).
 - Russian only: user-facing messages, site copy, direct quotes from the task.
 
 ---
@@ -38,33 +39,41 @@ Rules for agents working in the `raci-nsk` repository (website for a boiled-cray
 
 ## 3. Project Structure
 
-Filled after the stack is chosen (see §12). Until then treat the tree as unknown.
+The stack is chosen (Go), the tree below reflects the repository root. Update it after any structural change.
 
 ```text
-raci-nsk/
+rakinovosibirsk.ru/          # repo root; local dir ~/rakinovosibirsk
+├── .gitignore
+├── .env                     # local secrets, never committed
+├── .env.example             # committed template
 ├── AGENTS.md
-├── opencode.json      # Figma MCP server config
-├── .opencode/
-│   └── skills/
-│       └── design-tz/
-│           ├── SKILL.md
-│           └── references/
+├── opencode.json            # Figma MCP server config
+├── .opencode/               # local agent skills, not committed
 ├── assets/
-│   └── references/    # concept crops and design references
+│   ├── references/          # concept crops and design references
+│   └── site/                # shared site images
 ├── design-systems/
 │   └── raki-nsk/
-│       └── DESIGN.md  # OpenDesign brand system (Atmospheric)
+│       └── DESIGN.md        # OpenDesign brand system (Atmospheric)
 ├── docs/
-│   ├── TZ.md          # technical specification (v0.3, draft)
-│   ├── DESIGN_TZ.md   # design brief for ChatGPT (v0.1)
+│   ├── TZ.md                # technical specification (v0.3, draft)
+│   ├── DESIGN_TZ.md         # design brief for ChatGPT (v0.1)
 │   ├── FIGMA_IMPORT.md
-│   └── OPENDESIGN.md  # OpenDesign setup guide
-└── ...                # TODO: record actual structure after initial scaffold
+│   ├── OPENDESIGN.md        # OpenDesign setup guide
+│   └── CHATGPT_PROMPT_HOMEPAGE.md
+├── site-preview/            # approved static preview for the customer
+│   ├── index.html
+│   ├── mobile.html
+│   ├── img/  vendor/
+│   ├── build.sh  serve.sh  pack.py
+│   └── dist/                # build artifacts, not committed
+└── backend/                 # TODO: Go service (next step)
 ```
 
 Notes:
 - Keep this section in sync after the scaffold and after any structural change.
 - The tree in this section is the source of truth over stale README/docs.
+- Not versioned: `.env`, `.opencode/`, `site-preview/dist/`, upscaled Figma duplicates in `assets/references/`.
 
 ---
 
