@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Раки в Новосибирске — живые и варёные раки, букеты</title>
+<meta name="description" content="Живые и варёные раки в Новосибирске: пять размеров, честный вес, доставка по городу. Букеты и корзины по предзаказу.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Раки в Новосибирске — живые и варёные раки, букеты">
+<meta property="og:description" content="Пять размеров, честный вес, доставка по Новосибирску. Заказ на сайте, оплата после подтверждения.">
+<meta property="og:image" content="img/hero-scene.jpg">
+<meta name="theme-color" content="#170B03">
+<link rel="icon" href="img/favicon.png">
+<script src="vendor/tailwind.js"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        display: ['"Playfair Display"', 'serif'],
+        body: ['"Golos Text"', 'sans-serif'],
+      },
+    },
+  },
+};
+</script>
+<link rel="stylesheet" href="vendor/fonts.css">
+<style>
+  html { scroll-behavior: smooth; }
+  section[id], footer[id] { scroll-margin-top: 96px; }
+  body {
+    color: #F1D7B7; font-family: "Golos Text", sans-serif;
+    background-color: #2B1606;
+    background-image: none;
+  }
+  .scroll-x::-webkit-scrollbar { display: none; }
+  .scroll-x { scrollbar-width: none; }
+  /* Сцена первого экрана: фото с раками поверх фона-стола.
+     Низ растворяется в фоне, при прокрутке сцена уплывает вверх — доски остаются. */
+  .hero-scene {
+    width: 100%; height: 100%; object-fit: cover; object-position: 62% 45%;
+    will-change: transform;
+    -webkit-mask-image: linear-gradient(to bottom, #000 94%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 94%, transparent 100%);
+  }
+  @media (min-width: 1280px) {
+    .hero-scene { object-position: 72% 45%; }
+  }
+  /* Заглушка фото: заменить на <img> из assets/placeholders/ */
+  .slot {
+    background: linear-gradient(135deg, #2B1606 0%, #170B03 100%);
+    display: flex; align-items: center; justify-content: center;
+    color: #C59B5F; font-size: 12px; text-align: center; padding: 8px;
+  }
+  .slot-cream { background: linear-gradient(135deg, #F1D7B7 0%, #EBCCA2 100%); color: #2B1606; }
+
+  /* Бегущая строка: оживляет переход от первого экрана к каталогу */
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .marquee-track { animation: marquee 34s linear infinite; }
+  .marquee:hover .marquee-track { animation-play-state: paused; }
+
+  /* Плавное появление блоков при прокрутке */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.is-in { opacity: 1; transform: none; }
+
+  /* Карточки и плитки: лёгкий подъём и зум фото */
+  .card, .cat-tile { transition: transform .25s ease, box-shadow .25s ease; }
+  .card:hover, .cat-tile:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -24px rgba(0, 0, 0, .85); }
+  .card img, .cat-tile img { transition: transform .45s ease; }
+  .card:hover img, .cat-tile:hover img { transform: scale(1.045); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track { animation: none; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .card, .cat-tile, .card img, .cat-tile img { transition: none; }
+  }
+</style>
+</head>
+<body class="antialiased">
+
+<!-- ШАПКА -->
+<header class="sticky top-0 z-40 bg-[#170B03]/95 border-b border-[#C59B5F]/25">
+  <div class="mx-auto flex h-16 w-full lg:h-[88px] items-center justify-between px-4 lg:px-10">
+    <div class="flex items-center gap-8 lg:gap-16">
+      <a href="#" class="flex items-center gap-2 lg:gap-3">
+        <span data-slot="logo-mark" class="inline-flex h-9 lg:h-12">
+          <img src="img/logo.png" alt="Раки" class="h-full w-auto">
+        </span>
+        <span class="font-display text-[22px] lg:text-[28px] font-bold leading-none text-[#EBCCA2]">Раки</span>
+      </a>
+      <nav class="hidden lg:flex items-center gap-12 text-base text-[#F1D7B7]">
+        <a href="#catalog" class="transition-colors hover:text-[#EBCCA2]">Каталог</a><a href="#delivery" class="transition-colors hover:text-[#EBCCA2]">Доставка</a><a href="#contacts" class="transition-colors hover:text-[#EBCCA2]">Контакты</a>
+      </nav>
+    </div>
+    <div class="hidden lg:flex items-center gap-3">
+      <a href="tel:+79130000000" class="mr-2 font-display text-lg font-medium text-[#F1D7B7] transition-colors hover:text-[#EBCCA2]">+7 913 000-00-00</a>
+      <a href="#" class="grid h-10 w-10 place-items-center rounded-full border border-[#C59B5F] text-[#F1D7B7] transition-colors hover:bg-[#EBCCA2] hover:text-[#2B1606]" aria-label="Telegram">
+        <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 4 3 11l6 2 2 6 3-4 5 4z"/></svg>
+      </a>
+      <a href="#" class="grid h-10 w-10 place-items-center rounded-full border border-[#C59B5F] text-[#F1D7B7] transition-colors hover:bg-[#EBCCA2] hover:text-[#2B1606]" aria-label="WhatsApp">
+        <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 20l1.2-3.6A8 8 0 1 1 8 19z"/></svg>
+      </a>
+      <a href="#order" class="ml-3 grid h-11 w-32 place-items-center rounded-full bg-[#EBCCA2] text-base font-semibold text-[#2B1606]">Заказать</a>
+    </div>
+    <button type="button" id="menu-toggle" aria-label="Меню" aria-expanded="false" aria-controls="mobile-menu" class="flex h-10 w-10 items-center justify-center rounded-full text-[#F1D7B7] lg:hidden">
+      <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+</header>
+
+<div id="mobile-menu" class="hidden fixed inset-x-0 top-16 z-40 border-b border-[#C59B5F]/25 bg-[#170B03] px-4 pb-5 pt-4 lg:hidden">
+  <nav class="flex flex-col divide-y divide-[#C59B5F]/15 text-base">
+    <a href="#catalog" class="py-3 text-[#F1D7B7]">Каталог</a>
+    <a href="#delivery" class="py-3 text-[#F1D7B7]">Доставка</a>
+    <a href="#contacts" class="py-3 text-[#F1D7B7]">Контакты</a>
+  </nav>
+  <a href="tel:+79130000000" class="mt-4 flex h-12 w-full items-center justify-center rounded-full bg-[#EBCCA2] text-base font-semibold text-[#2B1606]">+7 913 000-00-00</a>
+</div>
+
+<main>
+
+<!-- HERO -->
+<section class="relative overflow-hidden bg-[#170B03]">
+  <div class="mx-auto max-w-[1200px] lg:max-w-none lg:px-0">
+    <div class="relative xl:h-[728px]">
+      <div data-slot="hero-photo" class="relative h-[300px] w-full overflow-hidden xl:absolute xl:inset-0 xl:h-auto">
+        <img src="img/hero-scene.jpg" alt="Варёные раки на деревянной доске с укропом и лимоном" class="hero-scene">
+        <div class="pointer-events-none absolute inset-0 hidden xl:block" style="background: linear-gradient(to right, rgba(43,22,6,0.95) 0%, rgba(43,22,6,0.75) 26%, rgba(43,22,6,0.28) 42%, rgba(43,22,6,0) 55%); -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 62%, rgba(0,0,0,0.7) 76%, rgba(0,0,0,0.35) 88%, transparent 100%); mask-image: linear-gradient(to bottom, #000 0%, #000 62%, rgba(0,0,0,0.7) 76%, rgba(0,0,0,0.35) 88%, transparent 100%);"></div>
+        <div class="pointer-events-none absolute right-6 top-6 hidden rotate-[-6deg] rounded-full bg-[#EBCCA2] px-4 py-2 text-sm font-semibold text-[#2B1606] xl:block">5 размеров · от S до XXL</div>
+        <div class="pointer-events-none absolute inset-x-0 bottom-0 h-[40px] xl:h-[48px]" style="background: linear-gradient(to bottom, rgba(23,11,3,0) 0%, rgba(23,11,3,0.6) 45%, #170B03 100%);"></div>
+      </div>
+      <div class="relative px-5 pb-12 pt-8 xl:absolute xl:left-[120px] xl:top-[64px] xl:w-[600px] xl:p-0">
+        <h1 class="font-display font-bold text-[58px] leading-[58px] xl:text-[112px] xl:leading-[118px] text-[#F1D7B7]">Раки</h1>
+        <p class="font-display font-medium text-[38px] leading-[46px] xl:text-[66px] xl:leading-[74px] text-[#F1D7B7]">в Новосибирске</p>
+        <p class="mt-3 font-display font-medium text-[21px] leading-7 xl:text-[32px] xl:leading-10 text-[#EBCCA2]">Свежесть. Качество. Доставка.</p>
+        <p class="mt-3 text-[17px] leading-6 xl:text-xl xl:leading-8 text-[#F1D7B7]">Пять размеров, честный вес, быстрый заказ</p>
+        <a href="#catalog" class="mt-8 inline-flex h-[52px] w-full xl:w-[240px] xl:h-14 items-center justify-center gap-4 rounded-full bg-[#EBCCA2] text-base xl:text-lg font-semibold text-[#2B1606]">Выбрать раков →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- БЕГУЩАЯ СТРОКА -->
+<div class="marquee overflow-hidden border-y border-[#C59B5F]/25 bg-[#170B03] py-3">
+  <div class="marquee-track flex w-max">
+    <div class="flex"><span class="flex items-center gap-6 px-6 whitespace-nowrap"><span class="font-display text-sm lg:text-base tracking-[0.18em] uppercase text-[#C59B5F]">Свежесть</span><img src="img/logo.png" alt="" class="h-4 w-auto opacity-70"></span><span class="flex items-center gap-6 px-6 whitespace-nowrap"><span class="font-display text-sm lg:text-base tracking-[0.18em] uppercase text-[#C59B5F]">Качество</span><img src="img/logo.png" alt="" class="h-4 w-auto opacity-70"></span><span class="flex items-center gap-6 px-6 whitespace-nowrap"><span class="font-display text-sm lg:text-base tracking-[0.18em] uppercase text-[#C59B5F]">Доставка</span><img src="img/logo.png" alt="" class="h-4 w-auto opacity-70"></span><span class="flex items-center gap-6 px-6 whitespace-nowrap"><span class="font-display text-sm lg:text-base tracking-[0.18em] uppercase text-[#C59B5F]">Пять размеров</span><img src="img/logo.png" alt="" class="h-4 w-auto opacity-70"></span><span class="flex items-center gap-6 px-6 whitespace-nowrap"><span class="font-display text-sm lg:text-base tracking-[0.18em] uppercase text-[#C59B5F]">Честный вес</span><img src="img/logo.png" alt="" class="h-4 w-auto opacity-70"></span><span class="flex items-center gap-6 px-6 whitespace-nowrap"><span class="font-display text-sm lg:text-base tracking-[0.18em] uppercase text-[#C59B5F]">Свежесть</span><img src="img/logo.png" alt="" class="h-4 w-auto opacity-70"></span><span class="flex items-center gap-6 px-6 whitespace-nowrap"><span class="font-display text-sm lg:text-base tracking-[0.18em] uppercase text-[#C59B5F]">Качество</span><img src="img/logo.png" alt="" class="h-4 w-auto opacity-70"></span><span class="flex items-center gap-6 px-6 whitespace-nowrap"><span class="font-display text-sm lg:text-base tracking-[0.18em] uppercase text-[#C59B5F]">Доставка</span><img src="img/logo.png" alt="" class="h-4 w-auto opacity-70"></span><span class="flex items-center gap-6 px-6 whitespace-nowrap"><span class="font-display text-sm lg:text-base tracking-[0.18em] uppercase text-[#C59B5F]">Пять размеров</span><img src="img/logo.png" alt="" class="h-4 w-auto opacity-70"></span><span class="flex items-center gap-6 px-6 whitespace-nowrap"><span class="font-display text-sm lg:text-base tracking-[0.18em] uppercase text-[#C59B5F]">Честный вес</span><img src="img/logo.png" alt="" class="h-4 w-auto opacity-70"></span></div><div class="flex"><span class="flex items-center gap-6 px-6 whitespace-nowrap"><span class="font-display text-sm lg:text-base tracking-[0.18em] uppercase text-[#C59B5F]">Свежесть</span><img src="img/logo.png" alt="" class="h-4 w-auto opacity-70"></span><span class="flex items-center gap-6 px-6 whitespace-nowrap"><span class="font-display text-sm lg:text-base tracking-[0.18em] uppercase text-[#C59B5F]">Качество</span><img src="img/logo.png" alt="" class="h-4 w-auto opacity-70"></span><span class="flex items-center gap-6 px-6 whitespace-nowrap"><span class="font-display text-sm lg:text-base tracking-[0.18em] uppercase text-[#C59B5F]">Доставка</span><img src="img/logo.png" alt="" class="h-4 w-auto opacity-70"></span><span class="flex items-center gap-6 px-6 whitespace-nowrap"><span class="font-display text-sm lg:text-base tracking-[0.18em] uppercase text-[#C59B5F]">Пять размеров</span><img src="img/logo.png" alt="" class="h-4 w-auto opacity-70"></span><span class="flex items-center gap-6 px-6 whitespace-nowrap"><span class="font-display text-sm lg:text-base tracking-[0.18em] uppercase text-[#C59B5F]">Честный вес</span><img src="img/logo.png" alt="" class="h-4 w-auto opacity-70"></span><span class="flex items-center gap-6 px-6 whitespace-nowrap"><span class="font-display text-sm lg:text-base tracking-[0.18em] uppercase text-[#C59B5F]">Свежесть</span><img src="img/logo.png" alt="" class="h-4 w-auto opacity-70"></span><span class="flex items-center gap-6 px-6 whitespace-nowrap"><span class="font-display text-sm lg:text-base tracking-[0.18em] uppercase text-[#C59B5F]">Качество</span><img src="img/logo.png" alt="" class="h-4 w-auto opacity-70"></span><span class="flex items-center gap-6 px-6 whitespace-nowrap"><span class="font-display text-sm lg:text-base tracking-[0.18em] uppercase text-[#C59B5F]">Доставка</span><img src="img/logo.png" alt="" class="h-4 w-auto opacity-70"></span><span class="flex items-center gap-6 px-6 whitespace-nowrap"><span class="font-display text-sm lg:text-base tracking-[0.18em] uppercase text-[#C59B5F]">Пять размеров</span><img src="img/logo.png" alt="" class="h-4 w-auto opacity-70"></span><span class="flex items-center gap-6 px-6 whitespace-nowrap"><span class="font-display text-sm lg:text-base tracking-[0.18em] uppercase text-[#C59B5F]">Честный вес</span><img src="img/logo.png" alt="" class="h-4 w-auto opacity-70"></span></div>
+  </div>
+</div>
+
+<!-- ПРЕИМУЩЕСТВА -->
+<div class="bg-[#170B03]">
+<section class="mx-auto max-w-[1200px] px-5 lg:px-0 pt-10 pb-10 lg:pt-12 lg:pb-12">
+  <h2 class="text-center font-display font-medium text-[22px] leading-7 lg:text-[28px] lg:leading-9 text-[#F1D7B7]">Почему выбирают нас</h2>
+  <div class="mt-5 grid grid-cols-3 gap-2 lg:mt-6 lg:gap-0">
+    <div class="flex flex-col items-center text-center gap-2 px-1 lg:flex-row lg:justify-center lg:gap-3 lg:px-6 lg:text-left">
+      <svg viewBox="0 0 48 48" class="h-6 w-6 lg:h-8 lg:w-8 shrink-0 text-[#C59B5F]" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 38 C10 18 26 10 40 8 C38 24 30 38 10 38Z M10 38 L26 22"/></svg>
+      <p class="text-[13px] leading-[18px] lg:text-base lg:leading-6 font-medium text-[#F1D7B7]">Свежий<br class="lg:hidden"> продукт</p>
+    </div>
+    <div class="flex flex-col items-center text-center gap-2 px-1 lg:flex-row lg:justify-center lg:gap-3 lg:border-l lg:border-[#C59B5F]/25 lg:px-6 lg:text-left">
+      <svg viewBox="0 0 48 48" class="h-6 w-6 lg:h-8 lg:w-8 shrink-0 text-[#C59B5F]" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12h26v20H4zM30 20h8l6 6v6H30z"/><circle cx="12" cy="36" r="3"/><circle cx="36" cy="36" r="3"/></svg>
+      <p class="text-[13px] leading-[18px] lg:text-base lg:leading-6 font-medium text-[#F1D7B7]">Доставка по<br class="lg:hidden"> Новосибирску</p>
+    </div>
+    <div class="flex flex-col items-center text-center gap-2 px-1 lg:flex-row lg:justify-center lg:gap-3 lg:border-l lg:border-[#C59B5F]/25 lg:px-6 lg:text-left">
+      <svg viewBox="0 0 48 48" class="h-6 w-6 lg:h-8 lg:w-8 shrink-0 text-[#C59B5F]" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M24 40 L8 24 C2 18 6 8 15 8 C20 8 23 12 24 14 C25 12 28 8 33 8 C42 8 46 18 40 24Z"/></svg>
+      <p class="text-[13px] leading-[18px] lg:text-base lg:leading-6 font-medium text-[#F1D7B7]">Подарки<br class="lg:hidden"> с душой</p>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- РАЗМЕРЫ -->
+<section class="mx-auto max-w-[1200px] px-5 lg:px-0 pt-10 lg:pt-12">
+  <div class="rounded-2xl border border-[#C59B5F]/25 bg-[#2B1606] p-6 lg:px-16 lg:pt-14 lg:pb-8">
+    <p class="mb-2 text-center text-[11px] lg:text-xs font-semibold uppercase tracking-[0.22em] text-[#C59B5F]">Размерная сетка</p>
+  <h2 class="font-display font-medium text-[28px] leading-9 lg:text-[40px] lg:leading-12 text-[#F1D7B7]">5 размеров на выбор</h2>
+    <p class="mt-2 text-sm leading-5 lg:text-lg lg:leading-7 text-[#C59B5F]">Изображения размеров — иллюстрации. Ориентир — вес одного рака. Длина — от кончика клешни до кончика хвоста.</p>
+    <div id="sizes" class="mt-6 lg:mt-8"></div>
+  </div>
+</section>
+
+<!-- КАТЕГОРИИ -->
+<section id="catalog" class="mx-auto max-w-[1200px] px-5 lg:px-0 pt-10 pb-16 lg:pt-[64px]">
+  <div class="grid grid-cols-3 gap-2.5 lg:gap-6">
+    <a href="#live" class="cat-tile relative h-[200px] lg:h-[264px] overflow-hidden rounded-xl lg:rounded-2xl border border-[#C59B5F]/25">
+      <img data-slot="cat-live" src="img/card-live.jpg" alt="Живой рак на сланцевой доске с лимоном и укропом" class="absolute inset-0 h-full w-full object-cover">
+      <div class="absolute inset-0 bg-gradient-to-t from-[#170B03] via-transparent to-transparent"></div>
+      <span class="absolute bottom-3 left-3 lg:bottom-6 lg:left-6 font-display text-base lg:text-[28px] leading-5 lg:leading-8 text-[#F1D7B7]">Живые<br>раки</span>
+    </a>
+    <a href="#boiled" class="cat-tile relative h-[200px] lg:h-[264px] overflow-hidden rounded-xl lg:rounded-2xl border border-[#C59B5F]/25">
+      <img data-slot="cat-boiled" src="img/card-boiled.jpg" alt="Варёный рак на сланцевой доске с лимоном и укропом" class="absolute inset-0 h-full w-full object-cover">
+      <div class="absolute inset-0 bg-gradient-to-t from-[#170B03] via-transparent to-transparent"></div>
+      <span class="absolute bottom-3 left-3 lg:bottom-6 lg:left-6 font-display text-base lg:text-[28px] leading-5 lg:leading-8 text-[#F1D7B7]">Варёные<br>раки</span>
+    </a>
+    <a href="#bouquets" class="cat-tile relative h-[200px] lg:h-[264px] overflow-hidden rounded-xl lg:rounded-2xl border border-[#C59B5F]/25">
+      <img data-slot="cat-bouquets" src="img/cat-bouquets.jpg" alt="Букет из варёных раков в плетёной корзине" class="absolute inset-0 h-full w-full object-cover">
+      <div class="absolute inset-0 bg-gradient-to-t from-[#170B03] via-transparent to-transparent"></div>
+      <span class="absolute bottom-3 left-3 lg:bottom-6 lg:left-6 font-display text-base lg:text-[28px] leading-5 lg:leading-8 text-[#F1D7B7]">Букеты и<br>подарки</span>
+    </a>
+  </div>
+</section>
+
+<!-- РЯДЫ ТОВАРОВ (рендерятся из данных ниже) -->
+<div class="bg-[#170B03]">
+<section class="mx-auto max-w-[1560px] px-5 lg:px-10 pt-16 pb-16 lg:pt-16 lg:pb-16 space-y-10 lg:space-y-16">
+  <div id="live"></div>
+  <div id="boiled"></div>
+  <div id="bouquets"></div>
+</section>
+</div>
+
+<!-- КАК ПРИГОТОВИТЬ -->
+<section class="mx-auto max-w-[1200px] px-5 lg:px-0 pt-16 pb-16">
+  <div class="relative flex flex-col justify-center overflow-hidden rounded-2xl bg-[#EBCCA2] text-[#2B1606] lg:h-[320px]">
+    <div class="lg:absolute lg:right-0 lg:top-0 lg:h-full lg:w-[560px]">
+      <img data-slot="cook-photo" src="img/cook-photo.jpg" alt="Варёные раки с петрушкой и лимоном на сланцевой доске" loading="lazy" class="h-[160px] w-full object-cover lg:h-full">
+    </div>
+    <div class="relative p-5 lg:flex lg:h-full lg:w-[620px] lg:flex-col lg:justify-center lg:p-16">
+      <h2 class="font-display font-bold text-2xl leading-8 lg:text-[40px] lg:leading-12">Как приготовить раков?</h2>
+      <p class="mt-2 text-base leading-6 lg:text-xl lg:leading-7 text-[#2B1606]">Просто и вкусно</p>
+      <a href="#" class="mt-4 lg:mt-8 inline-flex h-11 lg:h-12 w-[180px] lg:w-[200px] items-center justify-center rounded-full bg-[#2B1606] text-base font-semibold text-[#EBCCA2]">Узнать больше →</a>
+    </div>
+  </div>
+</section>
+
+<!-- КАК СДЕЛАТЬ ЗАКАЗ -->
+<div class="bg-[#170B03]">
+<section id="order" class="mx-auto max-w-[1200px] px-5 lg:px-0 pt-10 pb-10 lg:pt-12 lg:pb-12">
+  <p class="mb-2 text-center text-[11px] lg:text-xs font-semibold uppercase tracking-[0.22em] text-[#C59B5F]">4 шага</p>
+  <h2 class="text-center font-display font-medium text-[22px] leading-7 lg:text-[28px] lg:leading-9 text-[#F1D7B7]">Как сделать заказ</h2>
+  <ol class="mt-5 space-y-3 lg:mt-6 lg:grid lg:grid-cols-4 lg:gap-0 lg:space-y-0">
+    <li class="flex items-center gap-3 lg:justify-center lg:px-4">
+      <span class="grid h-6 w-6 lg:h-8 lg:w-8 shrink-0 place-items-center text-[#C59B5F]"><svg viewBox="0 0 24 24" class="h-full w-full" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+      <span class="text-[13px] leading-[18px] lg:text-base lg:leading-6 font-medium">Оставляете заявку</span>
+    </li>
+    <li class="flex items-center gap-3 lg:justify-center lg:border-l lg:border-[#C59B5F]/25 lg:px-4">
+      <span class="grid h-6 w-6 lg:h-8 lg:w-8 shrink-0 place-items-center text-[#C59B5F]"><svg viewBox="0 0 24 24" class="h-full w-full" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12l5 5L20 6"/></svg></span>
+      <span class="text-[13px] leading-[18px] lg:text-base lg:leading-6 font-medium">Менеджер подтверждает наличие и время</span>
+    </li>
+    <li class="flex items-center gap-3 lg:justify-center lg:border-l lg:border-[#C59B5F]/25 lg:px-4">
+      <span class="grid h-6 w-6 lg:h-8 lg:w-8 shrink-0 place-items-center text-[#C59B5F]"><svg viewBox="0 0 24 24" class="h-full w-full" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg></span>
+      <span class="text-[13px] leading-[18px] lg:text-base lg:leading-6 font-medium">Оплачиваете переводом после подтверждения</span>
+    </li>
+    <li class="flex items-center gap-3 lg:justify-center lg:border-l lg:border-[#C59B5F]/25 lg:px-4">
+      <span class="grid h-6 w-6 lg:h-8 lg:w-8 shrink-0 place-items-center text-[#C59B5F]"><svg viewBox="0 0 24 24" class="h-full w-full" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8l9-4 9 4v8l-9 4-9-4z M3 8l9 4 9-4 M12 12v8"/></svg></span>
+      <span class="text-[13px] leading-[18px] lg:text-base lg:leading-6 font-medium">Получаете заказ</span>
+    </li>
+  </ol>
+</section>
+</div>
+
+<!-- ОПЛАТА -->
+<section id="payment" class="mx-auto max-w-[1200px] px-5 lg:px-0 pt-16 pb-16">
+  <p class="mb-2 text-center text-[11px] lg:text-xs font-semibold uppercase tracking-[0.22em] text-[#C59B5F]">Оплата</p>
+  <h2 class="text-center font-display font-medium text-[28px] leading-9 lg:text-[40px] lg:leading-12 text-[#F1D7B7]">Оплата — полная предоплата на карту</h2>
+  <p class="mx-auto mt-3 max-w-[760px] text-center text-sm leading-5 lg:text-lg lg:leading-7 text-[#C59B5F]">Онлайн-оплаты на сайте нет: сначала менеджер подтверждает заказ, затем вы переводите оплату на карту.</p>
+  <div class="mt-8 grid gap-3 lg:mt-12 lg:grid-cols-3 lg:gap-6">
+    <div class="h-full rounded-2xl border border-[#C59B5F]/25 p-5 lg:p-7">
+      <span class="font-display text-sm lg:text-base font-bold tracking-widest text-[#C59B5F]">01</span>
+      <h3 class="mt-2 font-display text-lg leading-6 lg:text-xl lg:leading-7 font-medium text-[#F1D7B7]">Сначала подтверждение</h3>
+      <p class="mt-2 text-sm leading-5 lg:text-base lg:leading-6 text-[#C59B5F]">Менеджер проверит наличие, согласует время, стоимость доставки и итоговую сумму.</p>
+    </div>
+    <div class="h-full rounded-2xl border border-[#C59B5F]/25 p-5 lg:p-7">
+      <span class="font-display text-sm lg:text-base font-bold tracking-widest text-[#C59B5F]">02</span>
+      <h3 class="mt-2 font-display text-lg leading-6 lg:text-xl lg:leading-7 font-medium text-[#F1D7B7]">Затем оплата</h3>
+      <p class="mt-2 text-sm leading-5 lg:text-base lg:leading-6 text-[#C59B5F]">Перевод на карту, полная предоплата. Отправка формы деньги не списывает.</p>
+    </div>
+    <div class="h-full rounded-2xl border border-[#C59B5F]/25 p-5 lg:p-7">
+      <span class="font-display text-sm lg:text-base font-bold tracking-widest text-[#C59B5F]">03</span>
+      <h3 class="mt-2 font-display text-lg leading-6 lg:text-xl lg:leading-7 font-medium text-[#F1D7B7]">Букеты — по предзаказу</h3>
+      <p class="mt-2 text-sm leading-5 lg:text-base lg:leading-6 text-[#C59B5F]">Готовим за 2–3 дня. Изготовление день в день — уточняйте по телефону.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ДОСТАВКА -->
+<div class="bg-[#170B03]">
+<section id="delivery" class="mx-auto max-w-[1200px] px-5 lg:px-0 pt-16 pb-16">
+  <p class="mb-2 text-center text-[11px] lg:text-xs font-semibold uppercase tracking-[0.22em] text-[#C59B5F]">Доставка</p>
+  <h2 class="text-center font-display font-medium text-[28px] leading-9 lg:text-[40px] lg:leading-12 text-[#F1D7B7]">Доставка и оплата</h2>
+  <p class="mx-auto mt-3 max-w-[760px] text-center text-sm leading-5 lg:text-lg lg:leading-7 text-[#C59B5F]">Доставляем по Новосибирску ежедневно. Точное время и итоговую сумму подтвердит менеджер.</p>
+  <div class="mt-8 grid grid-cols-2 gap-3 lg:mt-12 lg:grid-cols-4 lg:gap-6">
+    <div class="h-full rounded-2xl bg-[#2B1606] p-5 lg:p-7">
+      <p class="text-[13px] leading-[18px] lg:text-sm lg:leading-5 text-[#C59B5F]">Привезём по вашему адресу</p>
+      <p class="mt-2 text-sm leading-5 lg:text-base lg:leading-6 font-medium text-[#F1D7B7]">По Новосибирску</p>
+      <p class="mt-1 text-[13px] leading-[18px] text-[#C59B5F]">Фиксированная стоимость по городу</p>
+      <p class="mt-3 font-display text-2xl leading-8 lg:text-[32px] lg:leading-10 font-bold text-[#EBCCA2]">500 ₽</p>
+    </div>
+    <div class="h-full rounded-2xl bg-[#2B1606] p-5 lg:p-7">
+      <p class="text-[13px] leading-[18px] lg:text-sm lg:leading-5 text-[#C59B5F]">Отдалённые районы</p>
+      <p class="mt-2 text-sm leading-5 lg:text-base lg:leading-6 font-medium text-[#F1D7B7]">Зону подтвердит менеджер</p>
+      <p class="mt-1 text-[13px] leading-[18px] text-[#C59B5F]">По адресу и расстоянию</p>
+      <p class="mt-3 font-display text-2xl leading-8 lg:text-[32px] lg:leading-10 font-bold text-[#EBCCA2]">1 000 ₽</p>
+    </div>
+    <div class="h-full rounded-2xl bg-[#2B1606] p-5 lg:p-7">
+      <p class="text-[13px] leading-[18px] lg:text-sm lg:leading-5 text-[#C59B5F]">Живые раки</p>
+      <p class="mt-2 text-sm leading-5 lg:text-base lg:leading-6 font-medium text-[#F1D7B7]">Среднее время доставки</p>
+      <p class="mt-1 text-[13px] leading-[18px] text-[#C59B5F]">От подтверждения заказа</p>
+      <p class="mt-3 font-display text-2xl leading-8 lg:text-[32px] lg:leading-10 font-bold text-[#EBCCA2]">~1 час</p>
+    </div>
+    <div class="h-full rounded-2xl bg-[#2B1606] p-5 lg:p-7">
+      <p class="text-[13px] leading-[18px] lg:text-sm lg:leading-5 text-[#C59B5F]">Варёные раки</p>
+      <p class="mt-2 text-sm leading-5 lg:text-base lg:leading-6 font-medium text-[#F1D7B7]">С учётом приготовления</p>
+      <p class="mt-1 text-[13px] leading-[18px] text-[#C59B5F]">Варим под заказ</p>
+      <p class="mt-3 font-display text-2xl leading-8 lg:text-[32px] lg:leading-10 font-bold text-[#EBCCA2]">~2 часа</p>
+    </div>
+  </div>
+  <p class="mt-6 text-center text-xs leading-4 lg:text-sm lg:leading-5 text-[#C59B5F]">Стоимость и зоны доставки уточняются у менеджера при подтверждении заказа.</p>
+</section>
+</div>
+
+<!-- ВОПРОСЫ -->
+<section class="mx-auto max-w-[1200px] px-5 py-16 lg:px-0">
+  <div class="rounded-2xl bg-[#EBCCA2] px-6 py-8 text-center text-[#2B1606] lg:px-16 lg:py-12">
+    <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#772206] lg:text-xs">Можно просто спросить</p>
+    <h2 class="mt-2 font-display text-2xl leading-8 font-bold lg:text-[40px] lg:leading-12">Остались вопросы?</h2>
+    <p class="mx-auto mt-2 max-w-[620px] text-sm leading-5 lg:text-lg lg:leading-7">Напишите — подскажем по размерам, весу и доставке.</p>
+    <div class="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
+      <a href="#" class="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#772206] px-8 text-base font-semibold text-[#F1D7B7] sm:w-auto">
+        <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 20l1.2-3.6A8 8 0 1 1 8 19z"/></svg>Написать в WhatsApp
+      </a>
+      <a href="#" class="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full border border-[#2B1606]/25 px-8 text-base font-semibold text-[#2B1606] sm:w-auto">
+        <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 4 3 11l6 2 2 6 3-4 5 4z"/></svg>Telegram
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ФУТЕР -->
+<footer id="contacts" class="mt-0 border-t border-[#C59B5F]/25 bg-[#2B1606]">
+  <div class="mx-auto w-full px-4 py-8 lg:px-10 lg:py-0 lg:h-[156px] lg:pt-8">
+    <div class="flex flex-col items-center gap-4 lg:flex-row lg:justify-between">
+      <div class="flex flex-col items-center gap-3 lg:flex-row">
+        <span class="flex items-center gap-2 lg:gap-3">
+          <span class="inline-flex h-10"><img src="img/logo.png" alt="Раки" class="h-full w-auto"></span>
+          <span class="font-display text-2xl font-bold text-[#EBCCA2]">Раки</span>
+        </span>
+        <nav class="flex gap-8 lg:ml-16 lg:gap-12 text-sm lg:text-base text-[#F1D7B7]"><a href="#catalog">Каталог</a><a href="#delivery">Доставка</a><a href="#contacts">Контакты</a></nav>
+      </div>
+      <div class="flex gap-3">
+        <a href="#" class="grid h-10 w-10 place-items-center rounded-full border border-[#C59B5F] text-[#F1D7B7]" aria-label="Telegram"><svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 4 3 11l6 2 2 6 3-4 5 4z"/></svg></a>
+        <a href="#" class="grid h-10 w-10 place-items-center rounded-full border border-[#C59B5F] text-[#F1D7B7]" aria-label="WhatsApp"><svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 20l1.2-3.6A8 8 0 1 1 8 19z"/></svg></a>
+      </div>
+    </div>
+    <p class="mt-4 text-center text-base text-[#F1D7B7] lg:mt-6">
+      <span class="text-[#C59B5F]">г. Новосибирск</span>
+      <span class="mx-2 text-[#C59B5F]/50">·</span>
+      <a href="tel:+79130000000" class="font-display text-lg font-medium transition-colors hover:text-[#EBCCA2]">+7 913 000-00-00</a>
+    </p>
+    <p class="mt-2 text-center text-xs leading-4 text-[#C59B5F]">Ежедневно: заказ на сайте, подтверждение и оплата в мессенджере</p>
+    <p class="mt-3 flex flex-col lg:flex-row items-center justify-center gap-1 lg:gap-8 text-xs lg:text-sm leading-4 lg:leading-5 text-[#C59B5F]">
+      <a href="#" class="transition-colors hover:text-[#EBCCA2]">Политика конфиденциальности</a><a href="#" class="transition-colors hover:text-[#EBCCA2]">Согласие на обработку ПДн</a><a href="#" class="transition-colors hover:text-[#EBCCA2]">Реквизиты самозанятого</a>
+    </p>
+    <p class="mt-4 text-center text-[11px] leading-4 text-[#C59B5F]/60">© 2026 Раки · Новосибирск</p>
+  </div>
+</footer>
+
+<!-- НИЖНЯЯ ПАНЕЛЬ (только mobile) -->
+<div class="fixed inset-x-0 bottom-0 z-50 flex h-16 items-center justify-between border-t border-[#C59B5F]/25 bg-[#170B03] px-4 lg:hidden">
+  <div class="flex items-center gap-2">
+    <span class="inline-flex h-8"><img src="img/logo.png" alt="Раки" class="h-full w-auto"></span>
+    <span class="font-display text-lg font-bold text-[#EBCCA2]">Раки</span>
+  </div>
+  <div class="flex items-center gap-3">
+    <a href="#" class="grid h-10 w-10 place-items-center rounded-full border border-[#C59B5F] text-[#F1D7B7]" aria-label="Telegram"><svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 4 3 11l6 2 2 6 3-4 5 4z"/></svg></a>
+    <a href="#" class="grid h-10 w-10 place-items-center rounded-full border border-[#C59B5F] text-[#F1D7B7]" aria-label="WhatsApp"><svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 20l1.2-3.6A8 8 0 1 1 8 19z"/></svg></a>
+    <a href="tel:+79130000000" aria-label="Позвонить" class="grid h-10 w-10 place-items-center rounded-full border border-[#C59B5F] text-[#F1D7B7]">
+      <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h3l2 5-2 1a12 12 0 0 0 6 6l1-2 5 2v3a2 2 0 0 1-2 2A17 17 0 0 1 4 5a2 2 0 0 1 2-2z"/></svg>
+    </a>
+  </div>
+</div>
+
+<script>
+// ДАННЫЕ ТОВАРОВ. Цены, граммы, штуки и см — примерные значения, заменяются позже.
+const CART = `<svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 4h2l2.4 11h10.2L20 7H7"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg>`;
+
+const ROWS = [
+  { id: 'live', title: 'Живые раки', link: 'Все живые раки →', unit: 'кг', photo: 'img/card-live.jpg', items: [
+    { name: 'Живые раки S', badge: 'S · 8–10 см', status: 'В наличии', k1: 'Вес одного рака', v1: '20–40 г', k2: 'В 1 кг', v2: 'до 30 шт.', price: '3 000 ₽', per: '/ кг' },
+    { name: 'Живые раки M', badge: 'M · 10–12 см', status: 'В наличии', k1: 'Вес одного рака', v1: '40–60 г', k2: 'В 1 кг', v2: '16–25 шт.', price: '4 000 ₽', per: '/ кг' },
+    { name: 'Живые раки L', badge: 'L · 12–14 см', status: 'В наличии', k1: 'Вес одного рака', v1: '60–80 г', k2: 'В 1 кг', v2: '12–16 шт.', price: '4 500 ₽', per: '/ кг' },
+    { name: 'Живые раки XL', badge: 'XL · 14–16 см', status: 'В наличии', k1: 'Вес одного рака', v1: '80–120 г', k2: 'В 1 кг', v2: '9–12 шт.', price: '5 000 ₽', per: '/ кг' },
+    { name: 'Живые раки XXL', badge: 'XXL · 16–18 см', status: 'В наличии', k1: 'Вес одного рака', v1: '120–200 г', k2: 'В 1 кг', v2: '6–9 шт.', price: '5 500 ₽', per: '/ кг' },
+  ]},
+  { id: 'boiled', title: 'Варёные раки', link: 'Все варёные раки →', unit: 'кг', photo: 'img/card-boiled.jpg', items: [
+    { name: 'Варёные раки S', badge: 'S · 8–10 см', status: 'В наличии', k1: 'Вес одного рака', v1: '20–40 г', k2: 'В 1 кг', v2: 'до 30 шт.', price: '3 500 ₽', per: '/ кг' },
+    { name: 'Варёные раки M', badge: 'M · 10–12 см', status: 'В наличии', k1: 'Вес одного рака', v1: '40–60 г', k2: 'В 1 кг', v2: '16–25 шт.', price: '4 500 ₽', per: '/ кг' },
+    { name: 'Варёные раки L', badge: 'L · 12–14 см', status: 'В наличии', k1: 'Вес одного рака', v1: '60–80 г', k2: 'В 1 кг', v2: '12–16 шт.', price: '5 000 ₽', per: '/ кг' },
+    { name: 'Варёные раки XL', badge: 'XL · 14–16 см', status: 'В наличии', k1: 'Вес одного рака', v1: '80–120 г', k2: 'В 1 кг', v2: '9–12 шт.', price: '5 500 ₽', per: '/ кг' },
+    { name: 'Варёные раки XXL', badge: 'XXL · 16–18 см', status: 'В наличии', k1: 'Вес одного рака', v1: '120–200 г', k2: 'В 1 кг', v2: '6–9 шт.', price: '6 000 ₽', per: '/ кг' },
+  ]},
+  { id: 'bouquets', title: 'Букеты и подарки', link: 'Все букеты →', unit: 'шт.', items: [
+    { name: 'Букет из 0,5 кг раков', badge: 'Букет · 0,5 кг', status: 'Под заказ', k1: 'Состав', v1: 'раки, лимон, розмарин', k2: 'Вес', v2: '0,5 кг', price: '3 150 ₽', per: '/ шт.', photo: 'img/card-bouquet-1.jpg' },
+    { name: 'Букет из 1 кг раков', badge: 'Букет · 1 кг', status: 'Под заказ', k1: 'Состав', v1: 'раки, лимон, розмарин', k2: 'Вес', v2: '1 кг', price: '4 850 ₽', per: '/ шт.', photo: 'img/card-bouquet-2.jpg' },
+    { name: 'Букет из раков и пенного', badge: 'Букет · с пивом', status: 'Под заказ', k1: 'Состав', v1: 'раки, пиво, лимон, розмарин', k2: 'В комплекте', v2: 'пиво Spaten', price: '4 950 ₽', per: '/ шт.', photo: 'img/card-bouquet-4.jpg' },
+    { name: 'Букет из 2 кг раков', badge: 'Букет · 2 кг', status: 'Под заказ', k1: 'Состав', v1: 'раки, лимон, розмарин', k2: 'Вес', v2: '2 кг', price: '8 500 ₽', per: '/ шт.', photo: 'img/card-bouquet-3.jpg' },
+    { name: 'Корзина с морепродуктами', badge: 'Корзина', status: 'Под заказ', k1: 'Состав', v1: 'раки, креветки, лимон', k2: 'Подача', v2: 'плетёная корзина', price: '18 000 ₽', per: '/ шт.', photo: 'img/card-bouquet-5.jpg' },
+  ]},
+];
+
+function card(it, unit, rowPhoto) {
+  const photo = it.photo || rowPhoto;
+  return `
+  <article class="card flex h-full w-[260px] shrink-0 snap-start flex-col overflow-hidden rounded-2xl bg-[#EBCCA2] text-[#2B1606] lg:w-auto">
+    <div class="relative h-[195px] shrink-0 lg:h-[236px]">
+      ${photo
+        ? `<img data-slot="card-photo" src="${photo}" alt="${it.name}" loading="lazy" class="absolute inset-0 h-full w-full object-cover">`
+        : `<div data-slot="card-photo" class="slot slot-cream absolute inset-0">фото: букет</div>`}
+      <span class="absolute left-3 top-3 rounded-full bg-[#170B03]/85 px-3 py-1.5 text-[13px] font-semibold leading-[18px] text-[#F1D7B7]">${it.badge}</span>
+    </div>
+    <div class="flex flex-1 flex-col p-4 lg:p-5">
+      <h3 class="font-display text-lg lg:text-xl font-medium leading-6 lg:leading-7">${it.name}</h3>
+      <p class="mt-2 flex items-center gap-2 text-[13px] leading-[18px] font-medium text-[#2B1606]"><span class="h-2 w-2 rounded-full" style="background:${it.dot || '#C59B5F'}"></span>${it.status}</p>
+      <dl class="mb-4 mt-3 border-t border-dashed border-[#C59B5F]/60 text-sm leading-5">
+        <div class="flex justify-between py-1.5"><dt class="text-[#2B1606]">${it.k1}</dt><dd class="font-semibold">${it.v1}</dd></div>
+        <div class="flex justify-between border-t border-dashed border-[#C59B5F]/60 py-1.5"><dt class="text-[#2B1606]">${it.k2}</dt><dd class="font-semibold">${it.v2}</dd></div>
+      </dl>
+      <p class="mt-4 font-display text-[24px] lg:text-[28px] font-bold leading-8">${it.price} <span class="font-body text-sm font-normal text-[#2B1606]">${it.per}</span></p>
+      <div class="mt-auto flex h-11 w-[120px] items-center justify-between rounded-full border border-[#C59B5F]/25 text-base font-semibold">
+        <span class="grid h-11 w-11 place-items-center">−</span><span>1 ${unit}</span><span class="grid h-11 w-11 place-items-center">+</span>
+      </div>
+      <button class="mt-3 flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#772206] text-base font-semibold text-[#F1D7B7]">${CART}В корзину</button>
+      <a href="#" class="mt-3 block text-center text-sm font-semibold text-[#2B1606]">Подробнее о товаре →</a>
+    </div>
+  </article>`;
+}
+
+for (const row of ROWS) {
+  const el = document.getElementById(row.id);
+  el.innerHTML = `
+    <div class="flex items-center justify-between">
+      <h2 class="font-display font-medium text-2xl leading-8 lg:text-[32px] lg:leading-10 text-[#F1D7B7]">${row.title}</h2>
+      <a href="#" class="text-sm lg:text-base font-semibold text-[#C59B5F]">${row.link.replace('→', '').trim()}${window.innerWidth >= 1024 ? '' : ''} →</a>
+    </div>
+    <div class="mt-4 lg:mt-6 flex gap-4 overflow-x-auto scroll-x snap-x lg:grid lg:grid-cols-5 lg:gap-5 lg:overflow-visible pb-2">
+      ${row.items.map(it => card(it, row.unit, row.photo)).join('')}
+    </div>`;
+}
+
+// РАЗМЕРЫ: иллюстрации раков растут по высоте. Один рак — один SVG-силуэт.
+const SIZES = [
+  { n: 'S', cm: '8–10 см', w: '20–40 г', c: 'до 30 шт. в 1 кг', h: 56, px: 48 },
+  { n: 'M', cm: '10–12 см', w: '40–60 г', c: '16–25 шт.', h: 72, px: 60 },
+  { n: 'L', cm: '12–14 см', w: '60–80 г', c: '12–16 шт.', h: 88, px: 72 },
+  { n: 'XL', cm: '14–16 см', w: '80–120 г', c: '9–12 шт.', h: 104, px: 84 },
+  { n: 'XXL', cm: '16–18 см', w: '120–200 г', c: '6–9 шт.', h: 120, px: 96 },
+];
+const CRAY = (h) => `<img src="img/logo-cream.png" alt="" class="w-auto object-contain" style="height:${h}px">`;
+
+const sizesHtml = `
+  <div class="hidden lg:flex items-end justify-center gap-6 border-b border-[#C59B5F]/40 pb-0" style="height:136px">
+    ${SIZES.map(s => `<div class="flex w-48 justify-center">${CRAY(s.h)}</div>`).join('')}
+  </div>
+  <div class="hidden lg:flex justify-center gap-6 pt-4 text-center">
+    ${SIZES.map(s => `<div class="w-48"><p class="font-display text-[22px] leading-7 font-medium text-[#F1D7B7]">${s.n}</p><p class="text-base leading-6 text-[#F1D7B7]">${s.cm}</p><p class="text-sm leading-5 text-[#C59B5F]">${s.w} · ${s.c}</p></div>`).join('')}
+  </div>
+  <div class="lg:hidden divide-y divide-[#C59B5F]/25">
+    ${SIZES.map(s => `<div class="flex items-center gap-5 py-4"><div class="flex h-14 w-24 items-end justify-start">${CRAY(Math.round(s.h * 0.42))}</div><div><p class="font-display text-lg leading-6 font-medium text-[#F1D7B7]">${s.n}</p><p class="text-sm leading-5 text-[#F1D7B7]">${s.cm} · ${s.w}</p><p class="text-[13px] leading-[18px] text-[#C59B5F]">${s.c}</p></div></div>`).join('')}
+  </div>`;
+document.getElementById('sizes').innerHTML = sizesHtml;
+
+// Параллакс первого экрана: раки уплывают вверх быстрее страницы, фон-стол остаётся.
+(() => {
+  const scene = document.querySelector('.hero-scene');
+  if (!scene) return;
+  const SPEED = 0.18;          // доля прокрутки, на которую сцена уходит вверх
+  let maxShift = 0;
+  let ticking = false;
+
+  const measure = () => {
+    const hero = scene.closest('section');
+    maxShift = (hero ? hero.offsetHeight : 728) * 0.95;
+  };
+
+  const apply = () => {
+    const y = window.scrollY || 0;
+    const shift = Math.min(y * SPEED, maxShift);
+    scene.style.transform = shift ? `translate3d(0, ${-shift.toFixed(1)}px, 0)` : '';
+    ticking = false;
+  };
+
+  const onScroll = () => {
+    if (!ticking) { ticking = true; window.requestAnimationFrame(apply); }
+  };
+
+  measure();
+  apply();
+  window.addEventListener('resize', () => { measure(); apply(); }, { passive: true });
+  window.addEventListener('scroll', onScroll, { passive: true });
+})();
+
+// Плавное появление секций при прокрутке (без JS контент виден сразу).
+(() => {
+  if (!window.matchMedia || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const targets = [...document.querySelectorAll('main section')].filter(el => !el.closest('section.relative'));
+  if (!('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+    }
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
+  for (const el of targets) { el.classList.add('reveal'); io.observe(el); }
+})();
+</script>
+
+<script>
+// Мобильное меню
+(() => {
+  const btn = document.getElementById('menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+  if (!btn || !menu) return;
+  const close = () => { menu.classList.add('hidden'); btn.setAttribute('aria-expanded', 'false'); };
+  btn.addEventListener('click', () => {
+    const open = menu.classList.toggle('hidden') === false;
+    btn.setAttribute('aria-expanded', String(open));
+  });
+  menu.addEventListener('click', (e) => { if (e.target.closest('a')) close(); });
+  window.addEventListener('resize', () => { if (window.innerWidth >= 1024) close(); });
+})();
+</script>
+
+</body>
+</html>
