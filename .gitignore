@@ -1,0 +1,15 @@
+# секреты
+.env
+
+# артефакты сборки
+site-preview/dist/
+backend/bin/
+*.exe
+*.log
+
+# дубли картинок для Figma (регенерируются скриптом)
+assets/references/concept-desktop-1800.png
+assets/references/concept-mobile-900.png
+assets/references/concept-hero.png
+
+.DS_Store
