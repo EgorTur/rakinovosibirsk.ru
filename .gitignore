@@ -4,11 +4,14 @@
 # артефакты сборки
 site-preview/dist/
 backend/bin/
+/backend/web
+/backend/server
 *.exe
 *.log
 
 # локальные файлы агента
 .opencode/
+AGENTS.md
 
 # дубли картинок для Figma (регенерируются скриптом)
 assets/references/concept-desktop-1800.png
