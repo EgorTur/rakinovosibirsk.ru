@@ -317,7 +317,7 @@
           </div>
           <div>
             <label class="field-label" for="f-phone">Телефон *</label>
-            <input class="field" id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" data-field="customer.phone" placeholder="+7 913 000-00-00">
+            <input class="field" id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" data-field="customer.phone" placeholder="+7 961 219-17-71">
           </div>
           <div>
             <label class="field-label" for="f-email">Email</label>
@@ -328,7 +328,6 @@
             <select class="field" id="f-contact" name="contact_method" data-field="customer.contact_method">
               <option value="phone">Телефон</option>
               <option value="whatsapp">WhatsApp</option>
-              <option value="telegram">Telegram</option>
             </select>
           </div>
         </div>
@@ -435,7 +434,7 @@
     }
     const digits = (payload.customer.phone.match(/\d/g) || []).length;
     if (digits < 10 || digits > 15) {
-      errors['customer.phone'] = 'Укажите телефон в формате +7 913 000-00-00';
+      errors['customer.phone'] = 'Укажите телефон в формате +7 961 219-17-71';
     }
     if (payload.customer.email && !EMAIL_RE.test(payload.customer.email)) {
       errors['customer.email'] = 'Укажите корректный email';
