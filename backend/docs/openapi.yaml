@@ -1,0 +1,371 @@
+openapi: 3.0.3
+info:
+  title: Raki Novosibirsk API
+  version: 0.1.0
+  description: |
+    Public API for the rakinovosibirsk.ru storefront.
+    All money amounts are stored in kopecks (int64).
+servers:
+  - url: http://localhost:8080
+    description: Local backend (direct)
+  - url: http://localhost:8081
+    description: Local frontend proxy
+paths:
+  /healthz:
+    get:
+      summary: Service health check
+      responses:
+        '200':
+          description: Service and database are available
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+        '503':
+          description: Database is unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+  /api/v1/catalog:
+    get:
+      summary: Catalog with categories and products
+      responses:
+        '200':
+          description: Active categories with active products
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [categories]
+                properties:
+                  categories:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Category'
+  /api/v1/products/{slug}:
+    get:
+      summary: One active product by slug
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Product card
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [product]
+                properties:
+                  product:
+                    $ref: '#/components/schemas/Product'
+        '404':
+          description: Product not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /api/v1/sizes:
+    get:
+      summary: Crayfish size comparison chart
+      responses:
+        '200':
+          description: Five sizes in display order
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [sizes]
+                properties:
+                  sizes:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/CrayfishSize'
+  /api/v1/contacts:
+    get:
+      summary: Public contact channels
+      responses:
+        '200':
+          description: Active contacts in display order
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [contacts]
+                properties:
+                  contacts:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Contact'
+  /api/v1/orders:
+    post:
+      summary: Submit a customer order request
+      description: |
+        Creates an order request in the database. No online payment is performed.
+        Prices are recalculated on the server from the current product catalog.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateOrderRequest'
+      responses:
+        '201':
+          description: Order request created
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [order]
+                properties:
+                  order:
+                    $ref: '#/components/schemas/Order'
+        '400':
+          description: Malformed request or spam detected
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Validation failed or product is unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Too many requests
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+components:
+  schemas:
+    Health:
+      type: object
+      required: [status, version, database]
+      properties:
+        status:
+          type: string
+          enum: [ok, error]
+        version:
+          type: string
+          example: dev
+        database:
+          type: string
+          enum: [ok, unavailable]
+    Category:
+      type: object
+      required: [slug, name, products]
+      properties:
+        slug:
+          type: string
+          example: live
+        name:
+          type: string
+          example: Живые раки
+        products:
+          type: array
+          items:
+            $ref: '#/components/schemas/Product'
+    Product:
+      type: object
+      required: [id, category_slug, slug, name, unit, price_kopecks, availability, photo_url]
+      properties:
+        id:
+          type: integer
+          format: int64
+          example: 1
+        category_slug:
+          type: string
+          example: live
+        slug:
+          type: string
+          example: zhivye-raki-s
+        name:
+          type: string
+          example: Живые раки S
+        badge:
+          type: string
+          example: S · 8–10 см
+        weight_per_piece:
+          type: string
+          example: 20–40 г
+        pieces_per_kg:
+          type: string
+          example: до 30 шт.
+        composition:
+          type: string
+        package_info:
+          type: string
+        description:
+          type: string
+        unit:
+          type: string
+          enum: [kg, piece]
+        price_kopecks:
+          type: integer
+          format: int64
+          example: 300000
+        availability:
+          type: string
+          enum: [in_stock, on_order, out_of_stock]
+        photo_url:
+          type: string
+          example: /img/card-live.jpg
+    CrayfishSize:
+      type: object
+      required: [code, length, weight, pieces_per_kg, illustration_height]
+      properties:
+        code:
+          type: string
+          example: S
+        length:
+          type: string
+          example: 8–10 см
+        weight:
+          type: string
+          example: 20–40 г
+        pieces_per_kg:
+          type: string
+          example: до 30 шт. в 1 кг
+        illustration_height:
+          type: integer
+          example: 56
+    Contact:
+      type: object
+      required: [kind, label, value, url]
+      properties:
+        kind:
+          type: string
+          example: phone
+        label:
+          type: string
+          example: Телефон
+        value:
+          type: string
+          example: '+7 913 000-00-00'
+        url:
+          type: string
+          example: 'tel:+79130000000'
+    CreateOrderRequest:
+      type: object
+      required: [customer, fulfillment, items, consent]
+      properties:
+        customer:
+          type: object
+          required: [name, phone]
+          properties:
+            name:
+              type: string
+              minLength: 2
+              maxLength: 100
+            phone:
+              type: string
+              example: '+7 913 000-00-00'
+            email:
+              type: string
+              format: email
+            contact_method:
+              type: string
+              enum: [phone, whatsapp, telegram]
+              default: phone
+        fulfillment:
+          type: object
+          required: [method]
+          properties:
+            method:
+              type: string
+              enum: [delivery, pickup]
+            address:
+              type: string
+              description: Required when method is delivery
+            desired_at:
+              type: string
+              description: Free-form desired date/time, confirmed by manager
+        comment:
+          type: string
+          maxLength: 1000
+        items:
+          type: array
+          minItems: 1
+          maxItems: 50
+          items:
+            type: object
+            required: [product_id, quantity]
+            properties:
+              product_id:
+                type: integer
+                format: int64
+              quantity:
+                type: integer
+                minimum: 1
+                maximum: 100
+        consent:
+          type: boolean
+          description: Must be true to submit an order
+        company:
+          type: string
+          description: Honeypot field; must be empty
+    Order:
+      type: object
+      required: [number, status, total_kopecks, items_count, items, created_at]
+      properties:
+        number:
+          type: string
+          example: RK-000001
+        status:
+          type: string
+          enum: [new, confirmed, paid, completed, cancelled]
+        total_kopecks:
+          type: integer
+          format: int64
+          example: 900000
+        items_count:
+          type: integer
+          example: 2
+        items:
+          type: array
+          items:
+            type: object
+            required: [product_id, product_name, unit, price_kopecks, quantity, line_total_kopecks]
+            properties:
+              product_id:
+                type: integer
+                format: int64
+              product_name:
+                type: string
+              unit:
+                type: string
+                enum: [kg, piece]
+              price_kopecks:
+                type: integer
+                format: int64
+              quantity:
+                type: integer
+              line_total_kopecks:
+                type: integer
+                format: int64
+        created_at:
+          type: string
+          format: date-time
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code:
+              type: string
+              example: validation_error
+            message:
+              type: string
+            fields:
+              type: object
+              additionalProperties:
+                type: string

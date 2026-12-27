@@ -1,0 +1,8 @@
+# build artifacts and local tooling must not enter the build context
+/web
+/server
+/bin/
+*.test
+.git
+Dockerfile
+.dockerignore
